@@ -1,40 +1,35 @@
 # MiniSQL
-> **Trabalho em C para ICC 01 / 2021**
+> **C Assignment for ICC 01 / 2021**
 
-Faça um programa que leia uma linha da entrada padrão, e a interprete como uma “consulta simples” a arquivos TSV. Um arquivo TSV é um arquivo texto, com valores separados por tabulações. A primeira linha tem o cabeçalho do arquivo.
+Write a program that reads a line from standard input and interprets it as a "simple query" over TSV files. A TSV file is a plain-text file with tab-separated values, where the first line contains the column headers.
 
-
-### Exemplo 01:
+### Example 01:
     select Progs.Sigla, Progs.Nome from Progs where Progs.Nivel = “7”
 
-Deve produzir como saída a sigla e o nome de todos os programas com Nível 7. Uma consulta tem três partes:
+Should output the acronym (`Sigla`) and name (`Nome`) of all programs with `Nivel = 7`. A query has three parts:
 
-O select é uma lista de campos a serem impressos. Cada campo é formado pelo nome do arquivo, seguido de ponto, seguido do nome da coluna. As colunas são separadas por vírgula.
+`select` is a list of fields to be printed. Each field consists of the filename, followed by a dot, followed by the column name. Columns are separated by commas.
 
-O from é a lista de arquivos que devem ser lidos. É uma lista de nomes de arquivos, separados por vírgula. A extensão “.tsv” deve ser assumida.
+`from` is the list of files to be read, separated by commas. The `.tsv` extension is assumed.
 
-O where é uma lista de comparações. Esse campo é opcional. Cada comparação é do formato “Arquivo.campo = A”, onde “A” pode ser uma string, ou uma expressão “Arquivo.campo”. As comparações são separadas por “and”.
+`where` is a list of comparisons. This clause is optional. Each comparison has the form `File.field = A`, where `A` can be a string or a `File.field` expression. Comparisons are separated by `and`.
 
-
-### Exemplo 02:
+### Example 02:
     select Docentes.Nome from Docentes where Docentes.Sexo = "MASCULINO"
 
-Deve produzir a lista de docentes do sexo masculino
+Should output the list of male faculty members.
 
-
-### Exemplo 03:
+### Example 03:
     select Progs.Programa, Progs.Nome from Progs
 
-Deve produzir a lista de todos os programas, com os campos Programa e Nome.
+Should output the list of all programs with the `Programa` and `Nome` fields.
 
-
-### Exemplo 04:
+### Example 04:
     select Progs.Sigla, Docentes.Nome from Progs, Docentes where Progs.Programa = Docentes.CodigodoPPG
 
-Deve produzir a lista com a sigla do programa e o nome do docente, sendo que os campos Programa e CodigodoPPG devem ser iguais
+Should output the program acronym and faculty member name where `Programa` equals `CodigodoPPG`.
 
-
-### Exemplo 05:
+### Example 05:
     select Progs.Sigla, Docentes.Nome, Trabalhos.Autor, Trabalho.Idioma, Docentes.Nacionalidade from Progs, Docentes, Trabalhos where Progs.Nivel = "6" and Progs.Programa =  Docentes.CodigodoPPG and Progs.Programa = Trabalhos.CodigodoPPG and Trabalhos.Orientador = Docentes.Nome
 
-Deve produzir a lista de sigla do programa, com o nome do orientador (docente), o nome do autor do trabalho, idioma do trabalho, a nacionalidade do orientador (docente).
+Should output the program acronym, advisor (`Docentes.Nome`), work author, work language, and advisor nationality.
